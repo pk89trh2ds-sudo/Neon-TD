@@ -44,9 +44,9 @@ const DIFFICULTIES: DifficultyTier[] = ["normal", "hard", "nightmare", "insane"]
 /** Mirrors engine.refreshMods() for the 4 fields economy-sim uses. */
 function buildMods(p: PlayerProfile, inRun: Partial<Record<InRunId, number>>): CombatMods {
   const mods = emptyMods();
-  mods.damage = damageBonus(p) + inRunEffect(inRun.dmg ?? 0, "dmg");
-  mods.range = rangeBonus(p) + inRunEffect(inRun.rng ?? 0, "rng");
-  mods.fireRate = fireRateBonus(p) + inRunEffect(inRun.rate ?? 0, "rate");
+  mods.damage = (1 + damageBonus(p)) * (1 + inRunEffect(inRun.dmg ?? 0, "dmg")) - 1;
+  mods.range = (1 + rangeBonus(p)) * (1 + inRunEffect(inRun.rng ?? 0, "rng")) - 1;
+  mods.fireRate = (1 + fireRateBonus(p)) * (1 + inRunEffect(inRun.rate ?? 0, "rate")) - 1;
   mods.bounty = bountyBonus(p) + inRunEffect(inRun.bounty ?? 0, "bounty");
   mods.critChance = Math.min(0.75, inRunEffect(inRun.critChance ?? 0, "critChance"));
   mods.critFactor = inRunEffect(inRun.critFactor ?? 0, "critFactor");

@@ -1368,13 +1368,16 @@ export class GameEngine {
   }
 
   private refreshMods() {
+    // Lab/permanent bonuses compose multiplicatively with in-run stacks so
+    // lab investment keeps its full weight at any stack count.
     const run = {
       damage:
-        damageBonus(this.profile) +
-        this.sim.runDamageBonus +
-        inRunEffect(this.inRun.dmg ?? 0, "dmg"),
-      range: rangeBonus(this.profile) + inRunEffect(this.inRun.rng ?? 0, "rng"),
-      fireRate: fireRateBonus(this.profile) + inRunEffect(this.inRun.rate ?? 0, "rate"),
+        (1 + damageBonus(this.profile) + this.sim.runDamageBonus) *
+          (1 + inRunEffect(this.inRun.dmg ?? 0, "dmg")) -
+        1,
+      range: (1 + rangeBonus(this.profile)) * (1 + inRunEffect(this.inRun.rng ?? 0, "rng")) - 1,
+      fireRate:
+        (1 + fireRateBonus(this.profile)) * (1 + inRunEffect(this.inRun.rate ?? 0, "rate")) - 1,
       bounty: bountyBonus(this.profile) + inRunEffect(this.inRun.bounty ?? 0, "bounty"),
     };
     const { mods, cipher } = loadoutMods(this.profile, run);

@@ -549,17 +549,18 @@ export function emptyMods(): CombatMods {
   };
 }
 
+/** Exponential late-game growth per wave; the primary balance tuning knob. */
+const ENDLESS_BASE = 1.018;
+
 /**
- * Steeper than the original (early log coefficient 0.48→0.55, late power
- * kicks in at wave 25 instead of 40 with exponent 1.28→1.42) so a run with
- * no permanent progression dies well before wave 40, while a heavily
- * invested Lab build can still push toward wave 200. See docs/balance.md
- * for the reasoning and the headless sim used to tune these constants.
+ * Early log ramp times an exponential late-game term, so a k-times DPS
+ * advantage buys ln(k)/ln(ENDLESS_BASE) extra waves and Lab investment
+ * keeps spreading death waves apart. See docs/balance.md.
  */
 export function endlessScaling(wave: number): number {
-  const early = 1 + Math.log(Math.max(wave, 1)) * 0.55;
-  const late = wave <= 25 ? 0 : Math.pow((wave - 25) / 13, 1.42);
-  return early + late;
+  const early = 1 + Math.log(Math.max(wave, 1)) * 0.45;
+  const late = Math.pow(ENDLESS_BASE, Math.max(0, wave - 15));
+  return early * late;
 }
 
 /** Extra HP multiplier stacked onto boss enemies only, on top of
