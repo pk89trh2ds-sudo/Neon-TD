@@ -550,7 +550,7 @@ export function emptyMods(): CombatMods {
 }
 
 /** Exponential late-game growth per wave; the primary balance tuning knob. */
-const ENDLESS_BASE = 1.018;
+const ENDLESS_BASE = 1.040;
 
 /**
  * Early log ramp times an exponential late-game term, so a k-times DPS

@@ -87,6 +87,7 @@ export const IN_RUN: Record<
     step: 0.06,
     growth: 1.04,
     multiplicative: true,
+    cap: 15,
   },
   rate: {
     label: "Coolant",
@@ -96,6 +97,7 @@ export const IN_RUN: Record<
     step: 0.05,
     growth: 1.04,
     multiplicative: true,
+    cap: 15,
   },
   rng: {
     label: "Longscan",
@@ -105,6 +107,7 @@ export const IN_RUN: Record<
     step: 0.04,
     growth: 1.04,
     multiplicative: true,
+    cap: 15,
   },
   critChance: {
     label: "Crit Charge",
