@@ -85,7 +85,7 @@ main().catch((err) => {
   // (common in Vercel's build environment). The production serverless
   // function runs in a different network context where the DB is reachable,
   // so this is safe to skip — the schema is managed via Supabase migrations.
-  const networkErrors = new Set(["ENETUNREACH", "ECONNREFUSED", "ETIMEDOUT", "EHOSTUNREACH"]);
+  const networkErrors = new Set(["ENETUNREACH", "ECONNREFUSED", "ETIMEDOUT", "EHOSTUNREACH", "ENOTFOUND", "ECONNRESET"]);
   if (networkErrors.has(err?.code)) {
     console.warn(
       `[migrate] DB unreachable from build environment (${err.code}) — skipping.`,
